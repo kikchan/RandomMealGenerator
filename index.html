@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Meal Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container pad-history" id="appRoot">
+        <header>
+            <div class="top-bar">
+                <div class="language-switcher" aria-label="Language selector">
+                    <button class="lang-btn" data-lang="en" title="English" aria-label="English">🇺🇸</button>
+                    <button class="lang-btn" data-lang="es" title="Español" aria-label="Español">🇪🇸</button>
+                    <button class="lang-btn" data-lang="bg" title="Български" aria-label="Български">🇧🇬</button>
+                </div>
+            </div>
+            <h1 data-i18n="app_title"><i class="fas fa-utensils"></i> Random Meal Generator</h1>
+            <p data-i18n="tagline">Discover delicious recipes from around the world</p>
+        </header>
+
+        <div class="generate-section">
+            <button id="generateBtn" class="generate-btn" data-i18n="generate_btn">
+                <i class="fas fa-dice"></i>
+                Generate Random Meal
+            </button>
+        </div>
+
+        <aside class="history-panel">
+            <div class="history-header">
+                <h3 data-i18n="history_title">History</h3>
+                <button id="clearHistoryBtn" class="clear-history-btn" data-i18n="clear_history">Clear</button>
+            </div>
+            <div id="historyList" class="history-list" data-i18n-empty="history_empty"></div>
+            <div id="historyPagination" class="history-pagination hidden">
+                <button id="historyPrev" class="page-btn" aria-label="Previous page">◀</button>
+                <span id="historyPageInfo" class="page-info">1 / 1</span>
+                <button id="historyNext" class="page-btn" aria-label="Next page">▶</button>
+            </div>
+        </aside>
+
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Finding your perfect meal...</p>
+        </div>
+
+        <div id="mealContainer" class="meal-container hidden">
+            <div class="meal-card">
+                <div class="meal-image-container">
+                    <img id="mealImage" src="" alt="Meal Image" class="meal-image">
+                    <div class="meal-category" id="mealCategory"></div>
+                </div>
+                
+                <div class="meal-content">
+                    <h2 id="mealName" class="meal-name"></h2>
+                    <div class="meal-origin">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="mealArea"></span>
+                    </div>
+                    <div id="translationControls" class="translation-controls hidden">
+                        <button id="toggleOriginalBtn" class="toggle-original-btn">Show Original</button>
+                    </div>
+
+                    <div class="section">
+                        <h3><i class="fas fa-list-ul"></i> <span data-i18n="ingredients">Ingredients</span></h3>
+                        <div id="ingredientsList" class="ingredients-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3><i class="fas fa-clipboard-list"></i> <span data-i18n="instructions">Instructions</span></h3>
+                        <div id="mealInstructions" class="instructions"></div>
+                    </div>
+
+                    <div id="videoSection" class="section video-section hidden">
+                        <h3><i class="fab fa-youtube"></i> <span data-i18n="video_title">Watch Recipe Video</span></h3>
+                        <div class="video-container">
+                            <iframe id="mealVideo" 
+                                    src="" 
+                                    frameborder="0" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p data-i18n="error_generic">Oops! Something went wrong. Please try again.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

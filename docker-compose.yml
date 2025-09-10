@@ -1,0 +1,8 @@
+services:
+  random-meal-generator:
+    build: .
+    ports:
+      - "20100:20100"
+    volumes:
+      - .:/usr/src/app
+    command: ["http-server", "-p", "20100"]
