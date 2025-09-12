@@ -5,4 +5,5 @@ services:
       - "20100:20100"
     volumes:
       - .:/usr/src/app
+    restart: always
     command: ["http-server", "-p", "20100"]
