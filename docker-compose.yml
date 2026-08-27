@@ -7,3 +7,4 @@ services:
       - .:/usr/src/app
     restart: always
     command: ["http-server", "-p", "20100"]
+    network_mode: bridge
